@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ΚΑΑΥ Κιτίου</title>
+<meta name="description" content="ΚΑΑΥ Κιτίου: εστιατόριο, διαμονή και αναψυχή στο Κίτι Λάρνακας.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#1a1a1a; --muted:#666; --line:#e6e6e6; --accent:#1f4e6b; --bg:#fff; --soft:#f6f6f4; --max:960px; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:64px}
+  body{margin:0; font-family:"Noto Sans",system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px}
+  h1,h2,h3{line-height:1.2; margin:0 0 .5em; font-weight:600}
+  h1{font-size:clamp(2rem,5vw,2.8rem)}
+  h2{font-size:1.6rem}
+  h3{font-size:1.1rem}
+  p{margin:0 0 1em}
+  a{color:var(--accent)}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+  section{padding:56px 0; border-top:1px solid var(--line)}
+
+  header{position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line)}
+  .bar{display:flex; align-items:center; gap:20px; height:58px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:600; white-space:nowrap}
+  .brand img{width:32px; height:32px}
+  nav{margin-left:auto; display:flex; gap:22px}
+  nav a{text-decoration:none; color:var(--ink); font-size:.95rem}
+  nav a:hover{color:var(--accent)}
+  .lang{display:flex; gap:2px; flex-shrink:0}
+  .lang button{background:none; border:0; color:var(--muted); font:600 .85rem "Noto Sans",sans-serif; padding:4px 6px; cursor:pointer}
+  .lang button[aria-pressed="true"]{color:var(--accent); text-decoration:underline; text-underline-offset:4px}
+  .menu-toggle{display:none; background:none; border:0; font-size:1.4rem; cursor:pointer; color:var(--ink)}
+  @media (max-width:760px){
+    nav{position:absolute; top:58px; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--line); flex-direction:column; gap:0; display:none}
+    nav.open{display:flex}
+    nav a{padding:12px 20px}
+    .menu-toggle{display:block; margin-left:auto}
+  }
+
+  .hero{padding:72px 0 56px; border-top:0}
+  .hero .eyebrow{color:var(--muted); font-size:.9rem; margin-bottom:.4em}
+  .hero p{font-size:1.1rem; color:var(--muted); max-width:34em}
+  .btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+  .btn{display:inline-block; text-decoration:none; padding:10px 20px; border-radius:6px; font-weight:500; font-size:.95rem}
+  .btn.primary{background:var(--accent); color:#fff}
+  .btn.ghost{border:1px solid var(--line); color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--ink)}
+
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:40px}
+  @media (max-width:760px){ .two{grid-template-columns:1fr; gap:20px} }
+  .muted{color:var(--muted)}
+
+  .fac{list-style:none; padding:0; margin:20px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:14px 40px}
+  @media (max-width:760px){ .fac{grid-template-columns:1fr} }
+  .fac li{padding:14px 0; border-bottom:1px solid var(--line)}
+  .fac h3{margin:0 0 .2em}
+  .fac p{margin:0; color:var(--muted); font-size:.95rem}
+
+  .order-info{background:var(--soft); border-radius:8px; padding:18px 20px; margin:20px 0 8px; font-size:.95rem}
+  .order-info p{margin:.2em 0}
+  .chips{position:sticky; top:58px; z-index:20; background:var(--bg); padding:12px 0; display:flex; gap:18px; overflow-x:auto; scrollbar-width:none; border-bottom:1px solid var(--line)}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex-shrink:0; text-decoration:none; color:var(--muted); font-size:.92rem; padding:2px 0; border-bottom:2px solid transparent}
+  .chips a.active,.chips a:hover{color:var(--ink); border-color:var(--accent)}
+  .menu-grid{columns:2; column-gap:48px; margin-top:28px}
+  @media (max-width:760px){ .menu-grid{columns:1} }
+  .cat{break-inside:avoid; margin-bottom:36px}
+  .cat h3{font-size:1.15rem; margin-bottom:4px}
+  .cat .note{font-size:.85rem; color:var(--muted); font-style:italic; margin:0 0 4px}
+  .item{display:flex; align-items:baseline; gap:10px; padding:7px 0; border-bottom:1px solid var(--line)}
+  .item .name{flex:1 1 auto}
+  .item .alt{display:block; font-size:.8rem; color:var(--muted)}
+  .item .price{white-space:nowrap; font-variant-numeric:tabular-nums}
+  .item .price small{color:var(--muted)}
+  button.item{width:100%; background:none; border:0; border-bottom:1px solid var(--line); font:inherit; color:inherit; text-align:left; cursor:pointer; padding:7px 4px; margin:0 -4px; width:calc(100% + 8px); border-radius:4px; transition:background .12s}
+  button.item:hover{background:var(--soft)}
+  button.item .add{width:22px; height:22px; flex-shrink:0; border-radius:50%; border:1px solid var(--line); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; font-size:.95rem; line-height:1; align-self:center}
+  button.item.in .add{background:var(--accent); border-color:var(--accent); color:#fff; font-size:.75rem; font-weight:600}
+  button.item.pop .add{transform:scale(1.25); transition:transform .12s}
+
+  .bbar{position:fixed; left:50%; bottom:16px; transform:translate(-50%,140%); z-index:60; background:var(--ink); color:#fff; border:0; border-radius:999px; padding:12px 22px; font:500 .95rem "Noto Sans",sans-serif; display:flex; gap:16px; align-items:center; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.18); transition:transform .25s; white-space:nowrap}
+  .bbar.show{transform:translate(-50%,0)}
+  .bbar .count{background:#fff; color:var(--ink); border-radius:999px; min-width:22px; height:22px; padding:0 6px; display:inline-flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:600}
+  .bbar .tot{font-weight:600; font-variant-numeric:tabular-nums}
+
+  .scrim{position:fixed; inset:0; background:rgba(0,0,0,.3); z-index:70; opacity:0; pointer-events:none; transition:opacity .2s}
+  .scrim.open{opacity:1; pointer-events:auto}
+  .basket{position:fixed; z-index:80; background:var(--bg); display:flex; flex-direction:column; transition:transform .25s;
+          right:0; top:0; bottom:0; width:min(420px,100%); transform:translateX(100%); box-shadow:-4px 0 24px rgba(0,0,0,.08)}
+  .basket.open{transform:none}
+  @media (max-width:760px){
+    .basket{top:auto; left:0; width:100%; max-height:85vh; border-radius:14px 14px 0 0; transform:translateY(100%)}
+  }
+  .basket header{position:static; display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--line)}
+  .basket header h2{font-size:1.15rem; margin:0}
+  .x{background:none; border:0; font-size:1.5rem; line-height:1; cursor:pointer; color:var(--muted); padding:4px}
+  .blist{flex:1; overflow-y:auto; padding:4px 20px}
+  .brow{display:grid; grid-template-columns:1fr auto auto; gap:6px 12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line)}
+  .brow .n{font-size:.95rem}
+  .brow .n small{display:block; color:var(--muted); font-size:.78rem}
+  .qty{display:flex; align-items:center; border:1px solid var(--line); border-radius:6px}
+  .qty button{background:none; border:0; width:28px; height:28px; cursor:pointer; font-size:1rem; color:var(--ink)}
+  .qty span{min-width:20px; text-align:center; font-size:.9rem; font-variant-numeric:tabular-nums}
+  .brow .lt{min-width:62px; text-align:right; font-variant-numeric:tabular-nums; font-size:.95rem}
+  .brow .rm{grid-column:1/-1; justify-self:start; background:none; border:0; padding:0; color:var(--muted); font-size:.8rem; text-decoration:underline; cursor:pointer}
+  .empty{color:var(--muted); padding:28px 0; text-align:center}
+  .bfoot{padding:16px 20px 20px; border-top:1px solid var(--line); background:var(--soft)}
+  .bsum{display:flex; justify-content:space-between; font-weight:600; font-size:1.1rem}
+  .bkg{font-size:.82rem; color:var(--muted); margin-top:4px}
+  .bnote{font-size:.85rem; color:var(--muted); margin:12px 0}
+  .bact{display:flex; gap:10px}
+  .bact .btn{flex:1; text-align:center}
+  .clear{background:none; border:0; color:var(--muted); font-size:.82rem; text-decoration:underline; cursor:pointer; margin-top:10px; padding:0}
+
+  .hours{width:100%; border-collapse:collapse; margin-bottom:20px}
+  .hours td{padding:8px 0; border-bottom:1px solid var(--line)}
+  .hours td:last-child{text-align:right}
+  .line{display:flex; gap:12px; margin-bottom:10px}
+  .line .k{min-width:90px; color:var(--muted)}
+  .map{background:var(--soft); border-radius:8px; min-height:260px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.9rem}
+
+  footer{border-top:1px solid var(--line); padding:24px 0; font-size:.85rem; color:var(--muted)}
+  footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="logo-placeholder.svg" alt=""><span>ΚΑΑΥ Κιτίου</span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#about" data-i18n="nav.about"></a>
+      <a href="#facilities" data-i18n="nav.facilities"></a>
+      <a href="#menu" data-i18n="nav.menu"></a>
+      <a href="#contact" data-i18n="nav.contact"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="el" aria-pressed="true">ΕΛ</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="hero.eyebrow"></div>
+      <h1>ΚΑΑΥ Κιτίου</h1>
+      <p data-i18n="hero.lead"></p>
+      <div class="btns">
+        <a class="btn primary" href="#menu" data-i18n="hero.cta1"></a>
+        <a class="btn ghost" href="tel:24411210" data-i18n="hero.cta2"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap two">
+      <h2 data-i18n="about.title"></h2>
+      <div class="muted">
+        <p data-i18n="about.p1"></p>
+        <p data-i18n="about.p2"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="facilities">
+    <div class="wrap">
+      <h2 data-i18n="fac.title"></h2>
+      <ul class="fac">
+        <li><h3 data-i18n="fac.c1t"></h3><p data-i18n="fac.c1p"></p></li>
+        <li><h3 data-i18n="fac.c2t"></h3><p data-i18n="fac.c2p"></p></li>
+        <li><h3 data-i18n="fac.c3t"></h3><p data-i18n="fac.c3p"></p></li>
+        <li><h3 data-i18n="fac.c4t"></h3><p data-i18n="fac.c4p"></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2 data-i18n="menu.title"></h2>
+      <div class="order-info">
+        <p data-i18n="menu.o1p"></p>
+        <p data-i18n="menu.o2p"></p>
+        <p><span data-i18n="menu.o3t"></span>: <a href="tel:24411210">24 411210</a>, <a href="tel:99809544">99 809544</a></p>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2 data-i18n="contact.title"></h2>
+      <div class="two">
+        <div>
+          <table class="hours">
+            <tr><td data-i18n="contact.d1"></td><td>[00:00 – 00:00]</td></tr>
+            <tr><td data-i18n="contact.d2"></td><td>[00:00 – 00:00]</td></tr>
+            <tr><td data-i18n="contact.d3"></td><td>[00:00 – 00:00]</td></tr>
+          </table>
+          <div class="line"><span class="k" data-i18n="contact.phone"></span><span><a href="tel:24411210">24 411210</a><br><a href="tel:99809544">99 809544</a></span></div>
+          <div class="line"><span class="k">Email</span><span>[email@example.com]</span></div>
+          <div class="line"><span class="k" data-i18n="contact.addr"></span><span data-i18n="contact.addrv"></span></div>
+        </div>
+        <div class="map" data-i18n="ph.map"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ΚΑΑΥ Κιτίου</span>
+    <span>© <span id="year"></span></span>
+  </div>
+</footer>
+
+<button class="bbar" id="bbar" aria-controls="basket">
+  <span class="count" id="bcount">0</span>
+  <span data-i18n="b.view"></span>
+  <span class="tot" id="btot">€0,00</span>
+</button>
+<div class="scrim" id="scrim"></div>
+<aside class="basket" id="basket" aria-hidden="true" aria-label="Basket">
+  <header><h2 data-i18n="b.title"></h2><button class="x" id="bclose" aria-label="Close">×</button></header>
+  <div class="blist" id="blist"></div>
+  <div class="bfoot">
+    <div class="bsum"><span data-i18n="b.total"></span><span id="bsum">€0,00</span></div>
+    <div class="bkg" id="bkg" hidden data-i18n="b.kg"></div>
+    <p class="bnote" data-i18n="b.note"></p>
+    <div class="bact">
+      <a class="btn primary" href="tel:24411210">24 411210</a>
+      <a class="btn ghost" href="tel:99809544">99 809544</a>
+    </div>
+    <button class="clear" id="bclear" data-i18n="b.clear"></button>
+  </div>
+</aside>
+
+<script src="menu.js"></script>
+<script>
+/* All page text in both languages. Edit wording here. */
+const T = {
+  el: {
+    "nav.about":"Ποιοι είμαστε", "nav.facilities":"Παροχές", "nav.menu":"Μενού", "nav.contact":"Επικοινωνία",
+    "ph.photo":"Φωτογραφία", "ph.map":"[Χάρτης Google Maps]",
+    "hero.eyebrow":"Κίτι, Λάρνακα",
+    "hero.lead":"Χώρος αναψυχής, φαγητού και διαμονής δίπλα στη θάλασσα, για τα μέλη της Εθνικής Φρουράς και τις οικογένειές τους.",
+    "hero.cta1":"Δείτε το μενού", "hero.cta2":"Καλέστε μας",
+    "about.eyebrow":"Ποιοι είμαστε",
+    "about.title":"Ένας τόπος για να ξεκουραστείτε",
+    "about.p1":"Το ΚΑΑΥ Κιτίου λειτουργεί ως χώρος ανάπαυσης και αναψυχής για το προσωπικό των Ενόπλων Δυνάμεων. Εδώ μπορείτε να φάτε, να χαλαρώσετε και να περάσετε χρόνο με την οικογένειά σας σε ένα ήσυχο περιβάλλον.",
+    "about.p2":"Το εστιατόριό μας σερβίρει παραδοσιακά κυπριακά πιάτα, φρέσκα ψάρια και σχάρα, με επιλογές για όλη την οικογένεια.",
+    "about.f1":"Έτος ίδρυσης", "about.f2":"Δωμάτια", "about.f3":"Θέσεις στο εστιατόριο",
+    "fac.eyebrow":"Παροχές", "fac.title":"Τι θα βρείτε εδώ",
+    "fac.c1t":"Εστιατόριο", "fac.c1p":"Μεσημεριανό και βραδινό, στο τραπέζι ή για παραλαβή.",
+    "fac.c2t":"Διαμονή", "fac.c2p":"Δωμάτια για ολιγοήμερη διαμονή, με σερβίρισμα φαγητού στον χώρο σας.",
+    "fac.c3t":"Παραλία", "fac.c3p":"[Περιγραφή παροχής. Αντικαταστήστε με πραγματικό κείμενο.]",
+    "fac.c4t":"Εκδηλώσεις", "fac.c4p":"[Περιγραφή παροχής. Αντικαταστήστε με πραγματικό κείμενο.]",
+    "menu.eyebrow":"Εστιατόριο", "menu.title":"Το μενού μας",
+    "menu.o1t":"Ώρες παραγγελίας",
+    "menu.o1p":"Παραγγελίες για μεσημεριανό έως τις 10:00 και για βραδινό έως τις 12:00 την ίδια μέρα.",
+    "menu.o2t":"Σαββατοκύριακο",
+    "menu.o2p":"Οι παραγγελίες για το Σαββατοκύριακο γίνονται έως την Παρασκευή στις 12:00.",
+    "menu.o3t":"Παραγγελίες τηλεφωνικά",
+    "kg":"/κιλό",
+    "b.view":"Η παραγγελία μου", "b.title":"Η παραγγελία μου", "b.total":"Σύνολο",
+    "b.kg":"Τα φρέσκα ψάρια χρεώνονται με το ζύγισμα και δεν περιλαμβάνονται στο σύνολο.",
+    "b.note":"Δεν γίνεται πληρωμή online. Η λίστα σάς βοηθά να υπολογίσετε το κόστος. Καλέστε μας για να δώσετε την παραγγελία σας.",
+    "b.clear":"Άδειασμα λίστας", "b.empty":"Η λίστα είναι άδεια. Πατήστε ένα πιάτο στο μενού για να το προσθέσετε.",
+    "b.remove":"Αφαίρεση", "b.perkg":"τιμή ανά κιλό", "b.add":"Προσθήκη",
+    "contact.eyebrow":"Επικοινωνία", "contact.title":"Ωράριο και επικοινωνία",
+    "contact.d1":"Δευτέρα – Παρασκευή", "contact.d2":"Σάββατο", "contact.d3":"Κυριακή",
+    "contact.phone":"Τηλέφωνο", "contact.addr":"Διεύθυνση", "contact.addrv":"[Οδός, Κίτι, Λάρνακα]"
+  },
+  en: {
+    "nav.about":"About", "nav.facilities":"Facilities", "nav.menu":"Menu", "nav.contact":"Contact",
+    "ph.photo":"Photo", "ph.map":"[Google Maps embed]",
+    "hero.eyebrow":"Kiti, Larnaca",
+    "hero.lead":"A seaside place to eat, relax and stay, for members of the National Guard and their families.",
+    "hero.cta1":"See the menu", "hero.cta2":"Call us",
+    "about.eyebrow":"About us",
+    "about.title":"A place to unwind",
+    "about.p1":"KAAY Kitiou is a rest and recreation centre for the personnel of the Armed Forces. Come here to eat, relax and spend time with your family in a quiet setting.",
+    "about.p2":"Our restaurant serves traditional Cypriot dishes, fresh fish and grills, with something for the whole family.",
+    "about.f1":"Founded", "about.f2":"Rooms", "about.f3":"Restaurant seats",
+    "fac.eyebrow":"Facilities", "fac.title":"What you'll find here",
+    "fac.c1t":"Restaurant", "fac.c1p":"Lunch and dinner, dine-in or takeaway.",
+    "fac.c2t":"Accommodation", "fac.c2p":"Rooms for short stays, with meals served to your room.",
+    "fac.c3t":"Beach", "fac.c3p":"[Facility description. Replace with real text.]",
+    "fac.c4t":"Events", "fac.c4p":"[Facility description. Replace with real text.]",
+    "menu.eyebrow":"Restaurant", "menu.title":"Our menu",
+    "menu.o1t":"Ordering times",
+    "menu.o1p":"Lunch orders by 10:00 and dinner orders by 12:00 on the same day.",
+    "menu.o2t":"Weekends",
+    "menu.o2p":"Weekend orders must be placed by Friday at 12:00.",
+    "menu.o3t":"Order by phone",
+    "kg":"/kg",
+    "b.view":"My order", "b.title":"My order", "b.total":"Total",
+    "b.kg":"Fresh fish is charged by weight and is not included in the total.",
+    "b.note":"No online payment. This list helps you work out the cost. Call us to place your order.",
+    "b.clear":"Clear list", "b.empty":"Your list is empty. Tap a dish on the menu to add it.",
+    "b.remove":"Remove", "b.perkg":"price per kilo", "b.add":"Add",
+    "contact.eyebrow":"Contact", "contact.title":"Hours and contact",
+    "contact.d1":"Monday – Friday", "contact.d2":"Saturday", "contact.d3":"Sunday",
+    "contact.phone":"Phone", "contact.addr":"Address", "contact.addrv":"[Street, Kiti, Larnaca]"
+  }
+};
+
+const fmt = n => "€" + n.toFixed(2).replace(".", ",");
+let lang = "el";
+try { lang = localStorage.getItem("kaay-lang") || "el"; } catch(e) {}
+
+function renderMenu(){
+  const other = lang === "el" ? "en" : "el";
+  document.getElementById("chips").innerHTML = MENU.map(c =>
+    `<a href="#cat-${c.id}" data-cat="${c.id}">${c[lang]}</a>`).join("");
+  document.getElementById("menu-grid").innerHTML = MENU.map(c => `
+    <div class="cat" id="cat-${c.id}">
+      <h3>${c[lang]}</h3>
+      ${c.noteEl ? `<p class="note">${lang === "el" ? c.noteEl : c.noteEn}</p>` : ""}
+      ${c.items.map((i, n) => `
+        <button class="item" data-key="${c.id}:${n}" aria-label="${T[lang]["b.add"]}: ${i[lang]}">
+          <span class="name">${i[lang]}<span class="alt">${i[other]}</span></span>
+          <span class="price">${fmt(i.price)}${i.perKg ? `<small>${T[lang].kg}</small>` : ""}</span>
+          <span class="add" aria-hidden="true">+</span>
+        </button>`).join("")}
+    </div>`).join("");
+  watchCategories();
+  renderBasket();
+}
+
+function setLang(l){
+  lang = l;
+  try { localStorage.setItem("kaay-lang", l); } catch(e) {}
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = T[l][el.dataset.i18n]; if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll(".lang button").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.title = l === "el" ? "ΚΑΑΥ Κιτίου" : "KAAY Kitiou";
+  renderMenu();
+}
+
+let observer;
+function watchCategories(){
+  if (observer) observer.disconnect();
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll("#chips a").forEach(a =>
+          a.classList.toggle("active", a.dataset.cat === e.target.id.replace("cat-","")));
+      }
+    });
+  }, { rootMargin: "-140px 0px -60% 0px" });
+  document.querySelectorAll(".cat").forEach(c => observer.observe(c));
+}
+
+
+/* ---------- Basket (no payment, just a list with a running total) ---------- */
+let basket = {};   // { "meats:3": quantity }
+try { basket = JSON.parse(localStorage.getItem("kaay-basket")) || {}; } catch(e) { basket = {}; }
+const save = () => { try { localStorage.setItem("kaay-basket", JSON.stringify(basket)); } catch(e) {} };
+function find(key){
+  const [cid, n] = key.split(":");
+  const cat = MENU.find(c => c.id === cid);
+  return cat && cat.items[+n];
+}
+function addItem(key){ basket[key] = (basket[key] || 0) + 1; save(); renderBasket(); }
+function changeQty(key, d){ basket[key] = (basket[key] || 0) + d; if (basket[key] <= 0) delete basket[key]; save(); renderBasket(); }
+
+function renderBasket(){
+  // drop anything that no longer exists in menu.js
+  Object.keys(basket).forEach(k => { if (!find(k)) delete basket[k]; });
+  const keys = Object.keys(basket);
+  let total = 0, count = 0, hasKg = false;
+  const rows = keys.map(k => {
+    const i = find(k), q = basket[k];
+    count += q;
+    if (i.perKg) hasKg = true; else total += i.price * q;
+    return `<div class="brow">
+      <div class="n">${i[lang]}${i.perKg ? `<small>${fmt(i.price)} ${T[lang]["b.perkg"]}</small>` : `<small>${fmt(i.price)}</small>`}</div>
+      <div class="qty"><button data-k="${k}" data-d="-1" aria-label="-">−</button><span>${q}</span><button data-k="${k}" data-d="1" aria-label="+">+</button></div>
+      <div class="lt">${i.perKg ? "–" : fmt(i.price * q)}</div>
+      <button class="rm" data-rm="${k}">${T[lang]["b.remove"]}</button>
+    </div>`;
+  }).join("");
+  document.getElementById("blist").innerHTML = rows || `<p class="empty">${T[lang]["b.empty"]}</p>`;
+  document.getElementById("bsum").textContent = fmt(total);
+  document.getElementById("btot").textContent = fmt(total);
+  document.getElementById("bcount").textContent = count;
+  document.getElementById("bkg").hidden = !hasKg;
+  document.getElementById("bbar").classList.toggle("show", count > 0 && !basketEl.classList.contains("open"));
+  document.querySelectorAll("button.item").forEach(b => {
+    const q = basket[b.dataset.key];
+    b.classList.toggle("in", !!q);
+    b.querySelector(".add").textContent = q ? q : "+";
+  });
+}
+
+const basketEl = document.getElementById("basket"), scrim = document.getElementById("scrim");
+function openBasket(o){
+  basketEl.classList.toggle("open", o); scrim.classList.toggle("open", o);
+  basketEl.setAttribute("aria-hidden", !o);
+  renderBasket();
+}
+document.getElementById("menu-grid").addEventListener("click", e => {
+  const b = e.target.closest("button.item"); if (!b) return;
+  addItem(b.dataset.key);
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  setTimeout(() => b.classList.remove("pop"), 150);
+});
+document.getElementById("blist").addEventListener("click", e => {
+  const t = e.target;
+  if (t.dataset.rm) { delete basket[t.dataset.rm]; save(); renderBasket(); }
+  else if (t.dataset.k) changeQty(t.dataset.k, +t.dataset.d);
+});
+document.getElementById("bbar").addEventListener("click", () => openBasket(true));
+document.getElementById("bclose").addEventListener("click", () => openBasket(false));
+scrim.addEventListener("click", () => openBasket(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") openBasket(false); });
+document.getElementById("bclear").addEventListener("click", () => { basket = {}; save(); renderBasket(); });
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+const nav = document.getElementById("nav"), tog = document.querySelector(".menu-toggle");
+tog.addEventListener("click", () => { const o = nav.classList.toggle("open"); tog.setAttribute("aria-expanded", o); });
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+document.getElementById("year").textContent = new Date().getFullYear();
+setLang(lang);
+</script>
+</body>
+</html>
