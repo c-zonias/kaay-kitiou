@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ΚΑΑΥ Κιτίου</title>
-<meta name="description" content="ΚΑΑΥ Κιτίου: εστιατόριο, διαμονή και αναψυχή στο Κίτι Λάρνακας.">
+<meta name="description" content="ΚΑΑΥ Κιτίου: χώρος αναψυχής και παραθερισμού για τα μέλη της Εθνικής Φρουράς, στην παραλιακή περιοχή Κιτίου, Λάρνακα.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{ --ink:#1a1a1a; --muted:#666; --line:#e6e6e6; --accent:#1f4e6b; --bg:#fff; --soft:#f6f6f4; --max:960px; }
+  :root{ --ink:#1a1a1a; --muted:#666; --line:#e6e6e6; --accent:#2f5f9e; --bg:#fff; --soft:#f6f6f4; --max:960px; }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth; scroll-padding-top:64px}
   body{margin:0; font-family:"Noto Sans",system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px}
@@ -41,8 +43,8 @@
   }
 
   .hero{padding:72px 0 56px; border-top:0}
-  .hero .eyebrow{color:var(--muted); font-size:.9rem; margin-bottom:.4em}
-  .hero p{font-size:1.1rem; color:var(--muted); max-width:34em}
+  .hero .sub{font-weight:600; font-size:1.05rem; margin:0 0 .8em; max-width:34em}
+  .hero p.lead{font-size:1.1rem; color:var(--muted); max-width:34em}
   .btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
   .btn{display:inline-block; text-decoration:none; padding:10px 20px; border-radius:6px; font-weight:500; font-size:.95rem}
   .btn.primary{background:var(--accent); color:#fff}
@@ -61,6 +63,7 @@
 
   .order-info{background:var(--soft); border-radius:8px; padding:18px 20px; margin:20px 0 8px; font-size:.95rem}
   .order-info p{margin:.2em 0}
+  .order-info .label{font-weight:600; margin-top:.8em}
   .chips{position:sticky; top:58px; z-index:20; background:var(--bg); padding:12px 0; display:flex; gap:18px; overflow-x:auto; scrollbar-width:none; border-bottom:1px solid var(--line)}
   .chips::-webkit-scrollbar{display:none}
   .chips a{flex-shrink:0; text-decoration:none; color:var(--muted); font-size:.92rem; padding:2px 0; border-bottom:2px solid transparent}
@@ -89,8 +92,8 @@
   .scrim{position:fixed; inset:0; background:rgba(0,0,0,.3); z-index:70; opacity:0; pointer-events:none; transition:opacity .2s}
   .scrim.open{opacity:1; pointer-events:auto}
   .basket{position:fixed; z-index:80; background:var(--bg); display:flex; flex-direction:column; transition:transform .25s;
-          right:0; top:0; bottom:0; width:min(420px,100%); transform:translateX(100%); box-shadow:-4px 0 24px rgba(0,0,0,.08)}
-  .basket.open{transform:none}
+          right:0; top:0; bottom:0; width:min(420px,100%); transform:translateX(100%)}
+  .basket.open{transform:none; box-shadow:-4px 0 24px rgba(0,0,0,.08)}
   @media (max-width:760px){
     .basket{top:auto; left:0; width:100%; max-height:85vh; border-radius:14px 14px 0 0; transform:translateY(100%)}
   }
@@ -115,12 +118,9 @@
   .bact .btn{flex:1; text-align:center}
   .clear{background:none; border:0; color:var(--muted); font-size:.82rem; text-decoration:underline; cursor:pointer; margin-top:10px; padding:0}
 
-  .hours{width:100%; border-collapse:collapse; margin-bottom:20px}
-  .hours td{padding:8px 0; border-bottom:1px solid var(--line)}
-  .hours td:last-child{text-align:right}
-  .line{display:flex; gap:12px; margin-bottom:10px}
-  .line .k{min-width:90px; color:var(--muted)}
-  .map{background:var(--soft); border-radius:8px; min-height:260px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.9rem}
+  .info{margin:0 0 20px}
+  .info h3{font-size:1rem; margin:0 0 .2em}
+  .info p{margin:0}
 
   footer{border-top:1px solid var(--line); padding:24px 0; font-size:.85rem; color:var(--muted)}
   footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
@@ -130,7 +130,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top"><img src="logo-placeholder.svg" alt=""><span>ΚΑΑΥ Κιτίου</span></a>
+    <a class="brand" href="#top"><img src="logo.png" alt=""><span data-i18n="site.name">ΚΑΑΥ Κιτίου</span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false">☰</button>
     <nav id="nav">
       <a href="#about" data-i18n="nav.about"></a>
@@ -148,9 +148,9 @@
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow" data-i18n="hero.eyebrow"></div>
-      <h1>ΚΑΑΥ Κιτίου</h1>
-      <p data-i18n="hero.lead"></p>
+      <h1 data-i18n="site.name">ΚΑΑΥ Κιτίου</h1>
+      <p class="sub" data-i18n="hero.sub"></p>
+      <p class="lead" data-i18n="hero.lead"></p>
       <div class="btns">
         <a class="btn primary" href="#menu" data-i18n="hero.cta1"></a>
         <a class="btn ghost" href="tel:24411210" data-i18n="hero.cta2"></a>
@@ -163,7 +163,6 @@
       <h2 data-i18n="about.title"></h2>
       <div class="muted">
         <p data-i18n="about.p1"></p>
-        <p data-i18n="about.p2"></p>
       </div>
     </div>
   </section>
@@ -173,9 +172,9 @@
       <h2 data-i18n="fac.title"></h2>
       <ul class="fac">
         <li><h3 data-i18n="fac.c1t"></h3><p data-i18n="fac.c1p"></p></li>
-        <li><h3 data-i18n="fac.c2t"></h3><p data-i18n="fac.c2p"></p></li>
+        <li><h3 data-i18n="fac.c2t"></h3><p data-i18n-html="fac.c2p"></p></li>
         <li><h3 data-i18n="fac.c3t"></h3><p data-i18n="fac.c3p"></p></li>
-        <li><h3 data-i18n="fac.c4t"></h3><p data-i18n="fac.c4p"></p></li>
+        <li><h3 data-i18n="fac.c4t"></h3><p data-i18n-html="fac.c4p"></p></li>
       </ul>
     </div>
   </section>
@@ -184,9 +183,10 @@
     <div class="wrap">
       <h2 data-i18n="menu.title"></h2>
       <div class="order-info">
-        <p data-i18n="menu.o1p"></p>
-        <p data-i18n="menu.o2p"></p>
-        <p><span data-i18n="menu.o3t"></span>: <a href="tel:24411210">24 411210</a>, <a href="tel:99809544">99 809544</a></p>
+        <p data-i18n-html="menu.o1p"></p>
+        <p data-i18n-html="menu.o2p"></p>
+        <p class="label" data-i18n="menu.o3t"></p>
+        <p><a href="tel:24411210">24 411210</a> <span data-i18n="w.or"></span> <a href="tel:99809544">99 809544</a></p>
       </div>
       <div class="chips" id="chips"></div>
       <div class="menu-grid" id="menu-grid"></div>
@@ -198,16 +198,13 @@
       <h2 data-i18n="contact.title"></h2>
       <div class="two">
         <div>
-          <table class="hours">
-            <tr><td data-i18n="contact.d1"></td><td>[00:00 – 00:00]</td></tr>
-            <tr><td data-i18n="contact.d2"></td><td>[00:00 – 00:00]</td></tr>
-            <tr><td data-i18n="contact.d3"></td><td>[00:00 – 00:00]</td></tr>
-          </table>
-          <div class="line"><span class="k" data-i18n="contact.phone"></span><span><a href="tel:24411210">24 411210</a><br><a href="tel:99809544">99 809544</a></span></div>
-          <div class="line"><span class="k">Email</span><span>[email@example.com]</span></div>
-          <div class="line"><span class="k" data-i18n="contact.addr"></span><span data-i18n="contact.addrv"></span></div>
+          <div class="info"><h3 data-i18n="contact.hours"></h3><p>07:00–21:00</p></div>
+          <div class="info"><h3 data-i18n="contact.phone"></h3><p><a href="tel:24411210">24 411210</a> <span data-i18n="w.and"></span> <a href="tel:99809544">99 809544</a></p></div>
         </div>
-        <div class="map" data-i18n="ph.map"></div>
+        <div>
+          <div class="info"><h3 data-i18n="contact.addr"></h3><p data-i18n="contact.addrv"></p></div>
+          <div class="info"><p><a id="maps" href="https://www.google.com/maps/search/?api=1&amp;query=%CE%9A%CE%91%CE%91%CE%A5%20%CE%9A%CE%B9%CF%84%CE%AF%CE%BF%CF%85%2C%20%CE%9A%CE%AF%CF%84%CE%B9%2C%20%CE%9B%CE%AC%CF%81%CE%BD%CE%B1%CE%BA%CE%B1" target="_blank" rel="noopener" data-i18n="contact.maps"></a></p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -243,71 +240,69 @@
 
 <script src="menu.js"></script>
 <script>
-/* All page text in both languages. Edit wording here. */
+/* All page text in both languages. Edit wording here.
+   Keys used with data-i18n-html may contain simple HTML (bold, links). */
+const TEL_GEEF = '<a href="tel:22417718">22 417718</a>';
 const T = {
   el: {
+    "site.name":"ΚΑΑΥ Κιτίου",
     "nav.about":"Ποιοι είμαστε", "nav.facilities":"Παροχές", "nav.menu":"Μενού", "nav.contact":"Επικοινωνία",
-    "ph.photo":"Φωτογραφία", "ph.map":"[Χάρτης Google Maps]",
-    "hero.eyebrow":"Κίτι, Λάρνακα",
-    "hero.lead":"Χώρος αναψυχής, φαγητού και διαμονής δίπλα στη θάλασσα, για τα μέλη της Εθνικής Φρουράς και τις οικογένειές τους.",
+    "w.or":"ή", "w.and":"και",
+    "hero.sub":"Κέντρο Αναπλήρωσης Απωλειών Υγείας (ΚΑΑΥ) της Εθνικής Φρουράς",
+    "hero.lead":"Χώρος αναψυχής και παραθερισμού για τα μέλη της Εθνικής Φρουράς.",
     "hero.cta1":"Δείτε το μενού", "hero.cta2":"Καλέστε μας",
-    "about.eyebrow":"Ποιοι είμαστε",
-    "about.title":"Ένας τόπος για να ξεκουραστείτε",
-    "about.p1":"Το ΚΑΑΥ Κιτίου λειτουργεί ως χώρος ανάπαυσης και αναψυχής για το προσωπικό των Ενόπλων Δυνάμεων. Εδώ μπορείτε να φάτε, να χαλαρώσετε και να περάσετε χρόνο με την οικογένειά σας σε ένα ήσυχο περιβάλλον.",
-    "about.p2":"Το εστιατόριό μας σερβίρει παραδοσιακά κυπριακά πιάτα, φρέσκα ψάρια και σχάρα, με επιλογές για όλη την οικογένεια.",
-    "about.f1":"Έτος ίδρυσης", "about.f2":"Δωμάτια", "about.f3":"Θέσεις στο εστιατόριο",
-    "fac.eyebrow":"Παροχές", "fac.title":"Τι θα βρείτε εδώ",
-    "fac.c1t":"Εστιατόριο", "fac.c1p":"Μεσημεριανό και βραδινό, στο τραπέζι ή για παραλαβή.",
-    "fac.c2t":"Διαμονή", "fac.c2p":"Δωμάτια για ολιγοήμερη διαμονή, με σερβίρισμα φαγητού στον χώρο σας.",
-    "fac.c3t":"Παραλία", "fac.c3p":"[Περιγραφή παροχής. Αντικαταστήστε με πραγματικό κείμενο.]",
-    "fac.c4t":"Εκδηλώσεις", "fac.c4p":"[Περιγραφή παροχής. Αντικαταστήστε με πραγματικό κείμενο.]",
-    "menu.eyebrow":"Εστιατόριο", "menu.title":"Το μενού μας",
-    "menu.o1t":"Ώρες παραγγελίας",
-    "menu.o1p":"Παραγγελίες για μεσημεριανό έως τις 10:00 και για βραδινό έως τις 12:00 την ίδια μέρα.",
-    "menu.o2t":"Σαββατοκύριακο",
-    "menu.o2p":"Οι παραγγελίες για το Σαββατοκύριακο γίνονται έως την Παρασκευή στις 12:00.",
-    "menu.o3t":"Παραγγελίες τηλεφωνικά",
+    "about.title":"Ποιοι είμαστε",
+    "about.p1":"Το ΚΑΑΥ Κιτίου βρίσκεται στην παραλιακή περιοχή του Κιτίου, στην επαρχία Λάρνακας. Πέρα από την επιχειρησιακή του αποστολή, προσφέρει στα μέλη της Εθνικής Φρουράς, στο προσωπικό του Υπουργείου Άμυνας και στις οικογένειές τους τη δυνατότητα παραθερισμού και αναψυχής δίπλα στη θάλασσα. Φιλοξενεί επίσης ξένες αποστολές και συναντήσεις στο πλαίσιο των διεθνών συνεργασιών της Εθνικής Φρουράς.",
+    "fac.title":"Τι θα βρείτε εδώ",
+    "fac.c1t":"Εστιατόριο", "fac.c1p":"Οι δικαιούχοι μπορούν να κάνουν κράτηση για μεσημεριανό γεύμα ή δείπνο. Μπορούν επίσης να υποβάλουν αίτημα για οικογενειακές εκδηλώσεις, όπως γενέθλια και βαφτίσεις.",
+    "fac.c2t":"Διαμονή", "fac.c2p":"Η κράτηση οικήματος γίνεται με υποβολή αιτήματος σύμφωνα με την καθορισμένη διαδικασία. Για πληροφορίες, επικοινωνήστε με το ΓΕΕΦ/ΔΙΔΗΣ στο " + TEL_GEEF + ".",
+    "fac.c3t":"Χώροι άθλησης", "fac.c3p":"Στις εγκαταστάσεις θα βρείτε γήπεδο για βόλεϊ και φούτσαλ, όργανα γυμναστικής και παιδότοπο.",
+    "fac.c4t":"Εκδηλώσεις", "fac.c4p":"Οι δικαιούχοι μπορούν να διοργανώσουν εκδηλώσεις κατόπιν έγκρισης από το ΓΕΕΦ/ΔΙΔΗΣ. Για πληροφορίες, καλέστε στο " + TEL_GEEF + ".",
+    "menu.title":"Το μενού μας",
+    "menu.o1p":"Οι παραγγελίες για μεσημεριανό γεύμα γίνονται έως τις <b>10:00</b> και για δείπνο έως τις <b>12:00</b> της ίδιας ημέρας.",
+    "menu.o2p":"Οι παραγγελίες για το Σαββατοκύριακο γίνονται έως την <b>Παρασκευή στις 12:00</b>.",
+    "menu.o3t":"Τηλεφωνικές παραγγελίες",
     "kg":"/κιλό",
     "b.view":"Η παραγγελία μου", "b.title":"Η παραγγελία μου", "b.total":"Σύνολο",
     "b.kg":"Τα φρέσκα ψάρια χρεώνονται με το ζύγισμα και δεν περιλαμβάνονται στο σύνολο.",
     "b.note":"Δεν γίνεται πληρωμή online. Η λίστα σάς βοηθά να υπολογίσετε το κόστος. Καλέστε μας για να δώσετε την παραγγελία σας.",
     "b.clear":"Άδειασμα λίστας", "b.empty":"Η λίστα είναι άδεια. Πατήστε ένα πιάτο στο μενού για να το προσθέσετε.",
     "b.remove":"Αφαίρεση", "b.perkg":"τιμή ανά κιλό", "b.add":"Προσθήκη",
-    "contact.eyebrow":"Επικοινωνία", "contact.title":"Ωράριο και επικοινωνία",
-    "contact.d1":"Δευτέρα – Παρασκευή", "contact.d2":"Σάββατο", "contact.d3":"Κυριακή",
-    "contact.phone":"Τηλέφωνο", "contact.addr":"Διεύθυνση", "contact.addrv":"[Οδός, Κίτι, Λάρνακα]"
+    "contact.title":"Ωράριο και επικοινωνία",
+    "contact.hours":"Ωράριο λειτουργίας",
+    "contact.phone":"Τηλέφωνα επικοινωνίας",
+    "contact.addr":"Τοποθεσία", "contact.addrv":"ΚΑΑΥ Κιτίου, παραλιακή περιοχή Κιτίου, επαρχία Λάρνακας, Κύπρος",
+    "contact.maps":"Οδηγίες πρόσβασης στο Google Maps"
   },
   en: {
+    "site.name":"KAAY Kitiou",
     "nav.about":"About", "nav.facilities":"Facilities", "nav.menu":"Menu", "nav.contact":"Contact",
-    "ph.photo":"Photo", "ph.map":"[Google Maps embed]",
-    "hero.eyebrow":"Kiti, Larnaca",
-    "hero.lead":"A seaside place to eat, relax and stay, for members of the National Guard and their families.",
+    "w.or":"or", "w.and":"and",
+    "hero.sub":"National Guard Health Recovery Centre (KAAY)",
+    "hero.lead":"A place of recreation and holiday stays for members of the National Guard.",
     "hero.cta1":"See the menu", "hero.cta2":"Call us",
-    "about.eyebrow":"About us",
-    "about.title":"A place to unwind",
-    "about.p1":"KAAY Kitiou is a rest and recreation centre for the personnel of the Armed Forces. Come here to eat, relax and spend time with your family in a quiet setting.",
-    "about.p2":"Our restaurant serves traditional Cypriot dishes, fresh fish and grills, with something for the whole family.",
-    "about.f1":"Founded", "about.f2":"Rooms", "about.f3":"Restaurant seats",
-    "fac.eyebrow":"Facilities", "fac.title":"What you'll find here",
-    "fac.c1t":"Restaurant", "fac.c1p":"Lunch and dinner, dine-in or takeaway.",
-    "fac.c2t":"Accommodation", "fac.c2p":"Rooms for short stays, with meals served to your room.",
-    "fac.c3t":"Beach", "fac.c3p":"[Facility description. Replace with real text.]",
-    "fac.c4t":"Events", "fac.c4p":"[Facility description. Replace with real text.]",
-    "menu.eyebrow":"Restaurant", "menu.title":"Our menu",
-    "menu.o1t":"Ordering times",
-    "menu.o1p":"Lunch orders by 10:00 and dinner orders by 12:00 on the same day.",
-    "menu.o2t":"Weekends",
-    "menu.o2p":"Weekend orders must be placed by Friday at 12:00.",
-    "menu.o3t":"Order by phone",
+    "about.title":"About us",
+    "about.p1":"KAAY Kitiou is located in the coastal area of Kiti, in the Larnaca district. Alongside its operational mission, it offers members of the National Guard, Ministry of Defence personnel and their families the chance to holiday and relax by the sea. It also hosts foreign delegations and meetings as part of the National Guard's international cooperation.",
+    "fac.title":"What you'll find here",
+    "fac.c1t":"Restaurant", "fac.c1p":"Eligible members can book lunch or dinner. They can also request family events such as birthdays and christenings.",
+    "fac.c2t":"Accommodation", "fac.c2p":"Lodgings are booked by submitting a request through the set procedure. For information, contact National Guard General Staff (ΓΕΕΦ/ΔΙΔΗΣ) on " + TEL_GEEF + ".",
+    "fac.c3t":"Sports facilities", "fac.c3p":"The grounds include a volleyball and futsal court, fitness equipment and a children's playground.",
+    "fac.c4t":"Events", "fac.c4p":"Eligible members can hold events with approval from National Guard General Staff (ΓΕΕΦ/ΔΙΔΗΣ). For information, call " + TEL_GEEF + ".",
+    "menu.title":"Our menu",
+    "menu.o1p":"Lunch orders must be placed by <b>10:00</b> and dinner orders by <b>12:00</b> on the same day.",
+    "menu.o2p":"Weekend orders must be placed by <b>Friday at 12:00</b>.",
+    "menu.o3t":"Phone orders",
     "kg":"/kg",
     "b.view":"My order", "b.title":"My order", "b.total":"Total",
     "b.kg":"Fresh fish is charged by weight and is not included in the total.",
     "b.note":"No online payment. This list helps you work out the cost. Call us to place your order.",
     "b.clear":"Clear list", "b.empty":"Your list is empty. Tap a dish on the menu to add it.",
     "b.remove":"Remove", "b.perkg":"price per kilo", "b.add":"Add",
-    "contact.eyebrow":"Contact", "contact.title":"Hours and contact",
-    "contact.d1":"Monday – Friday", "contact.d2":"Saturday", "contact.d3":"Sunday",
-    "contact.phone":"Phone", "contact.addr":"Address", "contact.addrv":"[Street, Kiti, Larnaca]"
+    "contact.title":"Hours and contact",
+    "contact.hours":"Opening hours",
+    "contact.phone":"Phone numbers",
+    "contact.addr":"Location", "contact.addrv":"KAAY Kitiou, Kiti coastal area, Larnaca district, Cyprus",
+    "contact.maps":"Directions on Google Maps"
   }
 };
 
@@ -341,9 +336,12 @@ function setLang(l){
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const v = T[l][el.dataset.i18n]; if (v !== undefined) el.textContent = v;
   });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const v = T[l][el.dataset.i18nHtml]; if (v !== undefined) el.innerHTML = v;
+  });
   document.querySelectorAll(".lang button").forEach(b =>
     b.setAttribute("aria-pressed", b.dataset.lang === l));
-  document.title = l === "el" ? "ΚΑΑΥ Κιτίου" : "KAAY Kitiou";
+  document.title = T[l]["site.name"];
   renderMenu();
 }
 
